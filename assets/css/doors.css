@@ -1,0 +1,723 @@
+/* ==========================================================================
+   Architectural Arched Doors ("Magic happens behind the doors")
+   ========================================================================== */
+
+.doors {
+  --doors-surface: #e4dfd5;
+  --doors-border: rgba(28, 27, 26, 0.08);
+  --doors-ink: #1c1b1a;
+  --doors-eyebrow: #6e685f;
+  --molding-bg: #dcd6ca;
+  --molding-shadow: 0 20px 35px -15px rgba(28, 27, 26, 0.22),
+    inset 0 2px 4px rgba(255, 255, 255, 0.65),
+    inset 0 -4px 10px rgba(28, 27, 26, 0.12);
+  --interior-bg: #f8f5ee;
+  --interior-ink: #1c1b1a;
+  --interior-muted: #7a7267;
+  --interior-body: #2c2a28;
+  --plaque-bg: #f6f1e7;
+
+  position: relative;
+  background: var(--doors-surface);
+  border-top: 1px solid var(--doors-border);
+  padding: clamp(5rem, 9vw, 8rem) 0;
+  overflow: clip;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+html[data-theme="dark"] .doors {
+  --doors-surface: #161415;
+  --doors-border: rgba(255, 255, 255, 0.08);
+  --doors-ink: #f3efea;
+  --doors-eyebrow: #a39c95;
+  --molding-bg: #2c2827;
+  --molding-shadow: 0 24px 40px -16px rgba(0, 0, 0, 0.65),
+    inset 0 2px 4px rgba(255, 255, 255, 0.12),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.45);
+}
+
+.doors__container {
+  width: min(100% - 2rem, var(--maxw));
+  margin-inline: auto;
+}
+
+/* ---------- Heading & Scroll-Triggered Clip-Mask Reveal ---------- */
+.doors__head {
+  text-align: center;
+  margin-bottom: clamp(3rem, 5vw, 4.25rem);
+}
+
+.doors__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--doors-eyebrow);
+  margin-bottom: 0.75rem;
+}
+
+.doors__head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--doors-ink);
+  margin-inline: auto;
+}
+
+.doors__title-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.doors__title-text {
+  display: inline-block;
+}
+
+/* Always keep the section heading visible so partial scrolls never clip it */
+html.js .doors .doors__title-text,
+html.js .doors:not(.is-title-in) .doors__title-text,
+html.js .doors.is-title-in .doors__title-text {
+  clip-path: inset(0 0% 0 0);
+  transform: translateY(0);
+}
+
+/* ---------- 4-Door Colonnade Grid ---------- */
+.doors__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(235px, 285px));
+  justify-content: center;
+  gap: clamp(1.25rem, 2.2vw, 2rem);
+  will-change: transform;
+}
+
+.doors__grid.is-portal-zooming {
+  transform: scale(var(--portal-scale, 4.2));
+  transition: transform 0.65s cubic-bezier(0.32, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.door-portal-interior {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #ffffff 0%, #f9f7f2 100%);
+  box-shadow: inset 0 0 28px rgba(28, 27, 26, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.28s ease;
+}
+
+.door-portal-veil {
+  position: fixed;
+  inset: 0;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: opacity 0.46s ease;
+}
+
+.door-portal-veil.is-active {
+  opacity: 1;
+}
+
+.arch-door {
+  position: relative;
+  z-index: 1;
+}
+
+.arch-door.is-hovered,
+.arch-door:has(.arch-door__link:focus-visible),
+.arch-door.is-open,
+.arch-door.is-opening {
+  z-index: 15;
+}
+
+.doors.is-resetting .arch-door__leaf,
+.doors.is-resetting .arch-door__interior,
+.doors.is-resetting .arch-door__cast,
+.doors.is-resetting .arch-door__interior-inner {
+  transition: none;
+  transition-delay: 0s;
+}
+
+/* Custom high-contrast door colors */
+.arch-door--python {
+  --door-color: #1b434d;
+}
+.arch-door--llm {
+  --door-color: #5c232c;
+}
+.arch-door--uiux {
+  --door-color: #233d2e;
+}
+.arch-door--embedded {
+  --door-color: #7a4e24;
+}
+
+.arch-door__link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  outline: none;
+  -webkit-user-drag: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 1. Sculptural Outer Arched Wall Molding */
+.arch-door__frame {
+  position: relative;
+  padding: 11px 11px 10px;
+  border-radius: 999px 999px 8px 8px;
+  background: var(--molding-bg);
+  box-shadow: var(--molding-shadow);
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arch-door__link:focus-visible .arch-door__frame {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+/* 2. Inner Recessed Dark Shadow Slot (6px reveal gap) */
+.arch-door__well {
+  position: relative;
+  padding: 6px;
+  border-radius: 999px 999px 6px 6px;
+  background: #181715;
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.72);
+}
+
+.arch-door__stage {
+  position: relative;
+  aspect-ratio: 1 / 1.72;
+  border-radius: 999px 999px 4px 4px;
+}
+
+/* ---------- 3. Enlarged High-Legibility Doorway Interior ---------- */
+.arch-door__interior {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px 999px 4px 4px;
+  background: var(--interior-bg);
+  box-shadow:
+    inset 0 18px 42px rgba(20, 18, 16, 0.42),
+    inset -14px 0 34px rgba(20, 18, 16, 0.28),
+    inset 0 0 0 1px rgba(28, 27, 26, 0.12);
+  overflow: hidden;
+  transition: box-shadow 0.85s ease 0s;
+  z-index: 0;
+}
+
+.arch-door__cast {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(24, 23, 21, 0.16) 0%,
+    rgba(24, 23, 21, 0.05) 26%,
+    transparent 58%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.85s ease 0s;
+  z-index: 0;
+}
+
+.arch-door__interior-inner {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(3.35rem, 22%, 4.1rem) 1.35rem 1.35rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.25s ease 0s,
+    transform 0.25s ease 0s;
+}
+
+.arch-door__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--interior-muted);
+}
+
+.arch-door__proj-title {
+  margin-top: 0.35rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.24rem, 1.38vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: var(--interior-ink);
+  text-wrap: balance;
+}
+
+.arch-door__bullets {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.arch-door__bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.52rem;
+  font-size: clamp(0.86rem, 0.92vw, 0.95rem);
+  line-height: 1.42;
+  color: var(--interior-body);
+}
+
+.arch-door__bullets strong {
+  font-weight: 600;
+  color: var(--interior-ink);
+}
+
+.arch-door__bullets em {
+  font-style: italic;
+  color: var(--interior-muted);
+}
+
+.arch-door__check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  border-radius: 50%;
+  background: var(--interior-ink);
+  color: var(--interior-bg);
+}
+
+.arch-door__check svg {
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arch-door__cta {
+  margin-top: auto;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(28, 27, 26, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--interior-ink);
+  white-space: nowrap;
+}
+
+.arch-door__cta span {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- 4. Fluted Two-Sided Door Leaf + Hardware + Compact Nameplate ---------- */
+.arch-door__leaf {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px 999px 4px 4px;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: perspective(1100px) rotateY(0deg);
+  transition:
+    transform 0.85s cubic-bezier(0.32, 0.72, 0.25, 1) 0s,
+    box-shadow 0.85s cubic-bezier(0.32, 0.72, 0.25, 1) 0s;
+  z-index: 2;
+  will-change: transform;
+}
+
+.arch-door__face {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.arch-door__face--front {
+  transform: rotateY(0deg);
+  background-color: var(--door-color);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, transparent 22%, rgba(0, 0, 0, 0.24) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.14) 0px,
+      rgba(0, 0, 0, 0.14) 2px,
+      rgba(255, 255, 255, 0.06) 2px,
+      rgba(255, 255, 255, 0.06) 10px
+    );
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.16),
+    inset -3px 0 6px rgba(0, 0, 0, 0.3),
+    inset 2px 0 4px rgba(255, 255, 255, 0.08);
+}
+
+/* Solid fluted inner door panel revealed when swung past -90deg */
+.arch-door__face--back {
+  transform: rotateY(180deg);
+  background-color: var(--door-color);
+  background-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.38) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.14) 0px,
+      rgba(0, 0, 0, 0.14) 2px,
+      rgba(255, 255, 255, 0.04) 2px,
+      rgba(255, 255, 255, 0.04) 10px
+    );
+  box-shadow:
+    inset 0 0 0 10px rgba(0, 0, 0, 0.18),
+    inset 0 2px 6px rgba(255, 255, 255, 0.08);
+}
+
+/* Compact Centered Nameplate Plaque Card (Icon + Main Title only) */
+.arch-plaque {
+  position: absolute;
+  top: 26%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68%;
+  max-width: 175px;
+  padding: 0.85rem 0.9rem;
+  background: var(--plaque-bg);
+  border-radius: 6px;
+  border: 1px solid rgba(28, 27, 26, 0.14);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+  color: #1c1b1a;
+}
+
+.arch-plaque__icon {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: var(--door-color);
+}
+
+.arch-plaque__icon svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arch-plaque__title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #1c1b1a;
+  text-wrap: balance;
+}
+
+/* Brushed Brass Lever Handle & Keyhole on right edge */
+.arch-door__hardware {
+  position: absolute;
+  top: 58%;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.arch-door__rose {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f3dc8b 0%, #c99e32 55%, #8f6b14 100%);
+  box-shadow:
+    0 3px 5px rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px rgba(255, 250, 220, 0.7);
+}
+
+.arch-door__lever {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: 24px;
+  height: 5.5px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f3dc8b 0%, #c99e32 55%, #8f6b14 100%);
+  box-shadow:
+    -1px 3px 5px rgba(0, 0, 0, 0.48),
+    inset 0 1px 1px rgba(255, 250, 220, 0.75);
+}
+
+.arch-door__keyhole {
+  position: relative;
+  width: 10px;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f3dc8b 0%, #c99e32 55%, #8f6b14 100%);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.42),
+    inset 0 1px 1px rgba(255, 250, 220, 0.65);
+}
+
+.arch-door__keyhole::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 3.5px;
+  width: 3px;
+  height: 6.5px;
+  transform: translateX(-50%);
+  background: #181715;
+  border-radius: 999px 999px 1px 1px;
+}
+
+/* ---------- 5. Full-Opening Hover / Focus / Click Choreography ---------- */
+@media (hover: hover) {
+  .arch-door.is-hovered .arch-door__leaf {
+    transform: perspective(1100px) rotateY(-118deg);
+    box-shadow: 20px 10px 32px -10px rgba(0, 0, 0, 0.38);
+    transition:
+      transform 1.15s cubic-bezier(0.25, 0.85, 0.3, 1) 0.14s,
+      box-shadow 1.15s cubic-bezier(0.25, 0.85, 0.3, 1) 0.14s;
+  }
+
+  .arch-door.is-hovered .arch-door__interior {
+    box-shadow:
+      inset 0 6px 16px rgba(24, 23, 21, 0.1),
+      inset 0 0 0 1px rgba(28, 27, 26, 0.08);
+    transition: box-shadow 1.15s ease 0.14s;
+  }
+
+  .arch-door.is-hovered .arch-door__cast {
+    opacity: 1;
+    transition: opacity 1.15s ease 0.14s;
+  }
+
+  .arch-door.is-hovered .arch-door__interior-inner {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 0.6s ease 0.42s,
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.42s;
+  }
+
+  .arch-door.is-hovered .arch-door__cta span,
+  .arch-door:has(.arch-door__link:focus-visible) .arch-door__cta span {
+    transform: translateX(3px);
+  }
+}
+
+.arch-door:has(.arch-door__link:focus-visible) .arch-door__leaf,
+.arch-door.is-open .arch-door__leaf,
+.arch-door.is-opening .arch-door__leaf {
+  transform: perspective(1100px) rotateY(-118deg);
+  box-shadow: 20px 10px 32px -10px rgba(0, 0, 0, 0.38);
+  transition:
+    transform 1.15s cubic-bezier(0.25, 0.85, 0.3, 1) 0s,
+    box-shadow 1.15s cubic-bezier(0.25, 0.85, 0.3, 1) 0s;
+}
+
+.arch-door:has(.arch-door__link:focus-visible) .arch-door__interior,
+.arch-door.is-open .arch-door__interior,
+.arch-door.is-opening .arch-door__interior {
+  box-shadow:
+    inset 0 6px 16px rgba(24, 23, 21, 0.1),
+    inset 0 0 0 1px rgba(28, 27, 26, 0.08);
+  transition: box-shadow 1.15s ease 0s;
+}
+
+.arch-door:has(.arch-door__link:focus-visible) .arch-door__cast,
+.arch-door.is-open .arch-door__cast,
+.arch-door.is-opening .arch-door__cast {
+  opacity: 1;
+  transition: opacity 1.15s ease 0s;
+}
+
+.arch-door:has(.arch-door__link:focus-visible) .arch-door__interior-inner,
+.arch-door.is-open .arch-door__interior-inner,
+.arch-door.is-opening .arch-door__interior-inner {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.6s ease 0.35s,
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+}
+
+/* Click portal opening: wide 108deg leaf swing into bright white doorway */
+.arch-door.is-opening .arch-door__leaf {
+  transform: perspective(1100px) rotateY(-108deg);
+  box-shadow: 20px 10px 32px -10px rgba(0, 0, 0, 0.32);
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0s,
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0s;
+}
+
+.arch-door.is-opening .arch-door__interior-inner,
+.arch-door.is-opening .arch-plaque {
+  opacity: 0;
+  transition: opacity 0.18s ease 0s;
+}
+
+.arch-door.is-opening .door-portal-interior {
+  opacity: 1;
+}
+
+/* Mobile swipe hint / counter (hidden on desktop & tablet) */
+.doors__mobile-bar {
+  display: none;
+}
+
+/* ---------- 6. Responsive Behavior (Desktop, Compact Desktop, Tablet 2x2 & Mobile) ---------- */
+@media (max-width: 1120px) {
+  .doors__grid {
+    grid-template-columns: repeat(4, minmax(215px, 250px));
+    gap: 1rem;
+  }
+
+  .arch-plaque {
+    top: 23%;
+    padding: 0.7rem 0.7rem;
+  }
+
+  .arch-plaque__title {
+    font-size: 0.86rem;
+  }
+
+  .arch-door__hardware {
+    top: 63%;
+  }
+
+  .arch-door__interior-inner {
+    padding: clamp(3.15rem, 22%, 3.7rem) 1.05rem 1.05rem;
+  }
+
+  .arch-door__proj-title {
+    font-size: 1.15rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .arch-door__bullets li {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .doors__grid {
+    grid-template-columns: repeat(2, minmax(235px, 285px));
+    gap: clamp(1.35rem, 3vw, 2.1rem);
+  }
+
+  .arch-door__interior-inner {
+    padding: clamp(3.35rem, 22%, 4.1rem) 1.35rem 1.35rem;
+  }
+
+  .arch-door__proj-title {
+    font-size: 1.35rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .arch-door__bullets li {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .doors__container {
+    width: 100%;
+  }
+
+  .doors__head {
+    padding-inline: var(--gutter);
+    margin-bottom: 1.75rem;
+  }
+
+  .doors__grid {
+    display: flex;
+    justify-content: flex-start;
+    gap: 1.15rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.25rem;
+    padding: 0.75rem clamp(1.25rem, 11vw, 3rem) 1.5rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .doors__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .arch-door {
+    flex: 0 0 clamp(256px, 76vw, 290px);
+    scroll-snap-align: center;
+  }
+
+  .doors__mobile-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding-inline: var(--gutter);
+    margin-top: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--doors-eyebrow);
+  }
+}
+
+/* ---------- 7. Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html.js .doors .doors__title-text,
+  html.js .doors:not(.is-title-in) .doors__title-text {
+    clip-path: inset(0 0% 0 0);
+    transform: none;
+    transition: none;
+  }
+
+  .arch-door__frame,
+  .arch-door__leaf,
+  .arch-door__interior,
+  .arch-door__interior-inner,
+  .arch-door__cast,
+  .arch-door__cta span,
+  .arch-door.is-hovered .arch-door__leaf,
+  .arch-door.is-hovered .arch-door__interior,
+  .arch-door.is-hovered .arch-door__interior-inner,
+  .arch-door.is-hovered .arch-door__cast {
+    transition: none;
+    transition-delay: 0s;
+  }
+}

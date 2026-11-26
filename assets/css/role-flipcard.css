@@ -1,0 +1,260 @@
+/* ==========================================================================
+   Spiral-Notepad Flip-Card Role Rotator
+   ========================================================================== */
+
+.role-flip {
+  --card-w: min(100%, 600px);
+  --card-h: clamp(98px, 10.5vw, 126px);
+  --card-radius: 15px;
+  --shadow-x: 10px;
+  --shadow-y: 12px;
+  --paper-top: #f8f6f1;
+  --paper-bot: #f2efe8;
+  --paper-back: #d9d5cb;
+  position: relative;
+  width: var(--card-w);
+  margin-top: clamp(1.25rem, 2.2vw, 1.5rem);
+  padding-top: 10px; /* room for spiral rings rising above top edge */
+  transform: rotate(-1.4deg);
+  transform-origin: 20% 50%;
+  outline: none;
+}
+
+.role-flip:focus-visible .flipcard__frame {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+
+.flipcard {
+  position: relative;
+  height: var(--card-h);
+}
+
+/* Hard offset shadow block */
+.flipcard__shadow {
+  position: absolute;
+  inset: 0;
+  transform: translate(var(--shadow-x), var(--shadow-y));
+  border-radius: var(--card-radius);
+  background: #0d0c0c;
+  pointer-events: none;
+  z-index: 0;
+}
+
+html[data-theme="dark"] .flipcard__shadow {
+  background: rgba(196, 176, 176, 0.35);
+}
+
+/* 3 stacked bottom page edges */
+.flipcard__stack {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--card-radius);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.flipcard__stack::before,
+.flipcard__stack::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(27, 25, 24, 0.14);
+}
+
+.flipcard__stack::before {
+  transform: translateY(6px);
+  background: #d8d3c9;
+}
+
+.flipcard__stack::after {
+  transform: translateY(3px);
+  background: #e7e3db;
+}
+
+/* Perspective frame */
+.flipcard__frame {
+  position: relative;
+  height: 100%;
+  border-radius: var(--card-radius);
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  z-index: 2;
+}
+
+/* Both pages share exact geometry */
+.flipcard__under,
+.flipcard__sheet {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--card-radius);
+}
+
+.flipcard__under {
+  background: linear-gradient(180deg, var(--paper-top) 0%, #f6f4ef 65%, var(--paper-bot) 100%);
+  border: 1px solid rgba(27, 25, 24, 0.14);
+  overflow: hidden;
+  filter: brightness(0.94);
+  z-index: 1;
+  will-change: transform, filter;
+}
+
+.flipcard__under-shadow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 14, 14, 0.28) 0%, rgba(15, 14, 14, 0.1) 58%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.flipcard__sheet {
+  transform-origin: 50% 8px;
+  transform-style: preserve-3d;
+  z-index: 10;
+  will-change: transform;
+}
+
+.flipcard__face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--card-radius);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.flipcard__front {
+  background: linear-gradient(180deg, var(--paper-top) 0%, #f6f4ef 65%, var(--paper-bot) 100%);
+  border: 1px solid rgba(27, 25, 24, 0.14);
+  transform: rotateX(0deg);
+}
+
+.flipcard__back {
+  background: linear-gradient(180deg, #d9d5cb 0%, #cec9be 100%);
+  border: 1px solid rgba(27, 25, 24, 0.18);
+  transform: rotateX(180deg);
+}
+
+/* Paper shadow & glossy sheen highlight during lift */
+.flipcard__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(15, 14, 14, 0.14) 55%, rgba(15, 14, 14, 0.24) 100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Content inside each paper face */
+.flipcard__content {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 10px 64px 0 28px;
+}
+
+.flipcard__role {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.65rem, 3.2vw, 3.1rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: #0f0e0e;
+  white-space: nowrap;
+}
+
+.flipcard__counter {
+  position: absolute;
+  right: 16px;
+  bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  color: #77716a;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Punch holes along hinge edge (front & back sheets) */
+.flipcard__holes {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 26px;
+  pointer-events: none;
+}
+
+.flipcard__hole {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #23201e;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+
+/* 13 metal spiral rings sitting above the flipping page */
+.flipcard__rings {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 26px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.flipcard__ring {
+  position: relative;
+  width: 8px;
+  height: 22px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d2d2d2 0%, #ffffff 32%, #9a9a9a 72%, #b6b6b6 100%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+/* Reduced-motion simple cross-fade */
+.role-flip.is-reduced .flipcard__role,
+.role-flip.is-reduced .flipcard__counter {
+  transition: opacity 0.35s ease;
+}
+
+.role-flip.is-reduced.is-fading .flipcard__front .flipcard__role,
+.role-flip.is-reduced.is-fading .flipcard__front .flipcard__counter {
+  opacity: 0;
+}
+
+@media (max-width: 600px) {
+  .role-flip {
+    --card-w: 100%;
+    --card-h: 98px;
+    --shadow-x: 6px;
+    --shadow-y: 8px;
+  }
+
+  .flipcard__content {
+    padding: 8px 54px 0 20px;
+  }
+
+  .flipcard__role {
+    font-size: clamp(1.5rem, 6.8vw, 2.35rem);
+  }
+
+  .flipcard__rings,
+  .flipcard__holes {
+    padding-inline: 20px;
+  }
+
+  /* 8 spiral rings & punch holes on small screens */
+  .flipcard__ring:nth-child(n + 9),
+  .flipcard__hole:nth-child(n + 9) {
+    display: none;
+  }
+}

@@ -1,0 +1,60 @@
+/* ==========================================================================
+   Design tokens
+   Values are based on what was measured on the reference's dark theme
+   (warm near-black #1A1818, off-white #E8E4E0, muted mauve accent #C4B0B0,
+   Onest typeface, 2rem / 1.25rem radii, expo-style easings).
+   ========================================================================== */
+:root {
+  /* colour */
+  --bg: #1a1818;
+  --bg-deep: #0f0e0e;
+  --surface: #252121;
+  --surface-2: #302a2a;
+  --border: rgba(196, 176, 176, 0.16);
+  --border-strong: rgba(196, 176, 176, 0.34);
+  --text: #e8e4e0;
+  --muted: #a99c9c;
+  --accent: #c4b0b0;
+  --accent-deep: #6b5c5c;
+  --accent-ink: #1a1818;
+  --accent-glow: rgba(196, 176, 176, 0.35);
+  --ok: #9fc9a2;
+  --danger: #ff9b8f;
+
+  /* radius */
+  --radius-sm: 0.875rem;
+  --radius-md: 1.25rem;
+  --radius-lg: 2rem;
+  --radius-pill: 9999px;
+
+  /* motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-slide: cubic-bezier(0.76, 0, 0.24, 1);
+  --dur-fast: 0.25s;
+  --dur: 0.8s;
+  --dur-slow: 1.2s;
+
+  /* layout */
+  --maxw: 88rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --header-h: 4.5rem;
+  --section-y: clamp(5rem, 11vw, 10rem);
+
+  /* type */
+  --font-display: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --fs-hero: clamp(2.3rem, 4.6vw, 4.6rem);
+  --fs-title: clamp(2rem, 4.5vw, 4rem);
+  --fs-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --fs-small: 0.875rem;
+  --fs-label: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --header-h: 4rem;
+  }
+}

@@ -1,0 +1,341 @@
+/* ==========================================================================
+   "My ability card" trigger pill & ID-badge dialog / mobile bottom sheet
+   ========================================================================== */
+
+/* Trigger pill on lower-left of the portrait — stays dark in both themes */
+.ability-trigger {
+  position: absolute;
+  bottom: 20%;
+  left: -1.5rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: var(--radius-pill);
+  background: #1c1a1b;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  transition: transform 0.25s var(--ease-soft), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ability-trigger:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.36);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
+}
+
+.ability-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 1000px) {
+  .ability-trigger {
+    bottom: 18%;
+    left: -0.25rem;
+  }
+}
+
+/* ---------- Backdrop & anchored ID-badge container ---------- */
+.ability-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background: rgba(15, 14, 14, 0.42);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.ability-backdrop.is-open {
+  opacity: 1;
+}
+
+.ability-backdrop[hidden] {
+  display: none;
+}
+
+.ability-badge {
+  position: fixed;
+  width: 340px;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2.5rem);
+  overflow-y: auto;
+  padding: 1.5rem 1.35rem 1.35rem;
+  border-radius: 18px;
+  background: #f6f4ef;
+  color: #1b1918;
+  border: 1px solid rgba(27, 25, 24, 0.14);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.34);
+  transform-origin: 50% -10px;
+  outline: none;
+}
+
+html[data-theme="dark"] .ability-badge {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border-strong);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+}
+
+/* Decorative top lanyard clip on desktop ID-badge */
+.ability-badge__clip {
+  position: sticky;
+  top: -1.5rem;
+  width: 44px;
+  height: 7px;
+  margin: -0.65rem auto 1rem;
+  border-radius: 999px;
+  background: rgba(27, 25, 24, 0.22);
+}
+
+html[data-theme="dark"] .ability-badge__clip {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.ability-badge__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(27, 25, 24, 0.12);
+}
+
+html[data-theme="dark"] .ability-badge__head {
+  border-bottom-color: var(--border);
+}
+
+.ability-badge__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-caps: all-small-caps;
+  color: #6b655f;
+}
+
+html[data-theme="dark"] .ability-badge__eyebrow {
+  color: var(--accent);
+}
+
+.ability-badge__head h2 {
+  font-size: 1.35rem;
+  line-height: 1.15;
+  margin-top: 0.25rem;
+  color: inherit;
+}
+
+.ability-badge__sub {
+  font-size: 0.875rem;
+  color: #6b655f;
+  margin-top: 0.2rem;
+}
+
+html[data-theme="dark"] .ability-badge__sub {
+  color: var(--muted);
+}
+
+.ability-badge__close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 1px solid rgba(27, 25, 24, 0.16);
+  color: inherit;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+html[data-theme="dark"] .ability-badge__close {
+  border-color: var(--border-strong);
+}
+
+.ability-badge__close:hover {
+  background: #1b1918;
+  color: #f6f4ef;
+}
+
+html[data-theme="dark"] .ability-badge__close:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.ability-badge__close svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ability-badge__stats {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.9rem 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.ability-badge__stats li {
+  position: relative;
+  padding-left: 0.95rem;
+  color: #2f2b28;
+}
+
+html[data-theme="dark"] .ability-badge__stats li {
+  color: var(--text-soft);
+}
+
+.ability-badge__stats li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #6e5050;
+}
+
+html[data-theme="dark"] .ability-badge__stats li::before {
+  background: var(--accent);
+}
+
+.ability-badge__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 1.05rem;
+}
+
+.ability-badge__chips .chip {
+  padding: 0.28rem 0.6rem;
+  font-size: 0.625rem;
+  color: #1b1918;
+  background: rgba(27, 25, 24, 0.06);
+  border-color: rgba(27, 25, 24, 0.16);
+}
+
+html[data-theme="dark"] .ability-badge__chips .chip {
+  color: var(--text);
+  background: var(--chip-bg);
+  border-color: var(--border-strong);
+}
+
+.ability-badge__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(27, 25, 24, 0.12);
+}
+
+html[data-theme="dark"] .ability-badge__foot {
+  border-top-color: var(--border);
+}
+
+.ability-badge__foot .btn--primary {
+  --btn-bg: #1b1918;
+  --btn-fg: #f6f4ef;
+  --btn-bd: #1b1918;
+}
+
+html[data-theme="dark"] .ability-badge__foot .btn--primary {
+  --btn-bg: var(--accent);
+  --btn-fg: var(--accent-ink);
+  --btn-bd: var(--accent);
+}
+
+.ability-badge__foot .btn--ghost {
+  --btn-fg: #1b1918;
+  --btn-bd: rgba(27, 25, 24, 0.24);
+}
+
+html[data-theme="dark"] .ability-badge__foot .btn--ghost {
+  --btn-fg: var(--text);
+  --btn-bd: var(--border-strong);
+}
+
+/* Desktop pendulum swing entrance (~600ms) */
+@keyframes ability-swing {
+  0% {
+    opacity: 0;
+    transform: rotate(-6deg) translateY(-8px);
+  }
+  35% {
+    opacity: 1;
+    transform: rotate(2.4deg) translateY(0);
+  }
+  65% {
+    transform: rotate(-1.1deg);
+  }
+  85% {
+    transform: rotate(0.4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+.ability-backdrop.is-open .ability-badge {
+  animation: ability-swing 0.6s var(--ease) both;
+}
+
+/* Mobile bottom sheet */
+@media (max-width: 720px) {
+  .ability-badge {
+    inset: auto 0 0 0 !important;
+    width: 100%;
+    max-width: none;
+    max-height: 86dvh;
+    border-radius: 22px 22px 0 0;
+    padding: 1.25rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    transform-origin: 50% 100%;
+  }
+
+  .ability-badge__clip {
+    width: 40px;
+    height: 4px;
+    margin: -0.25rem auto 0.9rem;
+  }
+
+  @keyframes ability-sheet-up {
+    from {
+      opacity: 0;
+      transform: translateY(100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .ability-backdrop.is-open .ability-badge {
+    animation: ability-sheet-up 0.38s var(--ease) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ability-backdrop,
+  .ability-trigger {
+    transition: none;
+  }
+
+  .ability-backdrop.is-open .ability-badge {
+    animation: none;
+  }
+}

@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Integrated Projects (Plus Backend) — Deepansh Maurya</title>
+<meta name="description" content="AI-Powered Travel Companion (FastAPI, PostgreSQL, Gemini, Ollama) and Lens Guide (Gemini & Groq Vision, Ollama), built by Deepansh Maurya.">
+<link rel="canonical" href="https://deepansh-23.github.io/work/llm-backend.html">
+<meta name="theme-color" content="#EBE7E3">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deepansh Maurya">
+<meta property="og:title" content="LLM Integrated Projects (Plus Backend) — Deepansh Maurya">
+<meta property="og:description" content="AI-Powered Travel Companion (FastAPI, PostgreSQL, Gemini, Ollama) and Lens Guide (Gemini & Groq Vision, Ollama), built by Deepansh Maurya.">
+<meta property="og:url" content="https://deepansh-23.github.io/work/llm-backend.html">
+<meta property="og:image" content="https://deepansh-23.github.io/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Portrait of Deepansh Maurya with the text Deepansh Maurya, Python Developer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LLM Integrated Projects (Plus Backend) — Deepansh Maurya">
+<meta name="twitter:description" content="AI-Powered Travel Companion and Lens Guide by Deepansh Maurya.">
+<meta name="twitter:image" content="https://deepansh-23.github.io/assets/img/og-image.jpg">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<script>(function(){var r=document.documentElement,t='light';try{var s=localStorage.getItem('dm-theme');if(s==='dark'||s==='light')t=s}catch(e){}r.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#1C1A1B':'#EBE7E3');r.classList.add('js');setTimeout(function(){if(!window.__dmReady){r.classList.remove('js','has-preloader');var f=document.querySelector('[data-portal-fade]');if(f)f.classList.add('is-done')}},2500)})();</script>
+<noscript><style>.preloader,.page-portal-fade{display:none!important}[data-reveal],[data-intro]{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<div class="page-portal-fade" data-portal-fade aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar" id="topbar">
+  <div class="topbar__inner container">
+    <a class="topbar__brand" href="../index.html" aria-label="Deepansh Maurya, home">Deepansh Maurya</a>
+    <p class="topbar__role" aria-label="Focus areas"><span class="role-rotator" data-role-rotator><span class="is-active">Python development</span><span>AI &amp; LLM integration</span><span>Backend &amp; APIs</span><span>Embedded systems</span></span></p>
+    <div class="topbar__right">
+      <p class="topbar__time"><span class="sr-only">Local time in New Delhi: </span><time data-clock>New Delhi</time></p>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-btn__label" data-menu-label>Menu</span><span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu" data-menu>
+  <div class="menu__inner container">
+    <nav aria-label="Menu">
+      <ol class="menu__list">
+        <li><a class="menu__link" style="--i:0" href="../index.html"><span class="menu__idx">01</span><span class="menu__txt">Home</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a class="menu__link" style="--i:1" href="../work/python-developer.html"><span class="menu__idx">02</span><span class="menu__txt">Python Developer</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a class="menu__link" style="--i:2" href="../work/llm-backend.html"><span class="menu__idx">03</span><span class="menu__txt">LLM Integrated Projects (Plus Backend)</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a class="menu__link" style="--i:3" href="../work/ui-ux-designer.html"><span class="menu__idx">04</span><span class="menu__txt">UI/UX Designer</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a class="menu__link" style="--i:4" href="../work/embedded-systems.html"><span class="menu__idx">05</span><span class="menu__txt">Embedded Systems Builder</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a class="menu__link" style="--i:5" href="../index.html#story"><span class="menu__idx">06</span><span class="menu__txt">My story</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a class="menu__link" style="--i:6" href="mailto:deepanshmaurya.23@gmail.com" data-open-contact><span class="menu__idx">07</span><span class="menu__txt">Contact</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      </ol>
+    </nav>
+    <div class="menu__foot">
+      <a href="mailto:deepanshmaurya.23@gmail.com">deepanshmaurya.23@gmail.com</a>
+      <a href="https://www.linkedin.com/in/deepansh-maurya-667607381" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/deepansh-23" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.hackerrank.com/profile/deepanshmaurya_1" target="_blank" rel="noopener noreferrer">HackerRank</a>
+      <a href="../assets/docs/Deepansh_Maurya_Resume.pdf" target="_blank" rel="noopener noreferrer" data-resume>Resume (PDF)</a>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+<section class="stack-hero">
+  <div class="container">
+    <a class="crumb" href="../index.html#work"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back to doors</a>
+    <p class="eyebrow">Door 02 / 04</p>
+    <h1 class="stack-hero__title">LLM Integrated Projects</h1>
+    <p class="stack-hero__sub">Full-stack FastAPI backends, PostgreSQL systems, and multimodal AI applications powered by Gemini, Groq Vision, and Ollama.</p>
+  </div>
+</section>
+
+<section class="stack-section" aria-label="Featured projects">
+  <div class="container project-stack-list" data-project-stack>
+    <!-- Card 01 (Odd: Info Left, Mockup Right) -->
+    <article class="stack-card" style="--card-index:0" data-stack-card data-detail-target="detail-travel-companion" data-hash-target="travel-companion" data-detail-title="AI-Powered Travel Companion" tabindex="0" role="button" aria-label="Explore full project details for AI-Powered Travel Companion">
+      <div class="stack-card__grid">
+        <div class="stack-card__info">
+          <p class="stack-card__eyebrow"><span class="stack-card__dot stack-card__dot--live" aria-hidden="true"></span>FULL-STACK AI · LIVE APP</p>
+          <h2 class="stack-card__title">AI-Powered Travel Companion</h2>
+          <p class="stack-card__subtitle">FastAPI · PostgreSQL · Gemini &amp; Ollama</p>
+          <p class="stack-card__summary">Production travel-planning application with guest/account modes, MapLibre nearby place discovery, multi-day AI itineraries with budget estimates, and downloadable PDF trip plans.</p>
+          <ul class="stack-card__chips chips" aria-label="Technologies">
+            <li class="chip">FastAPI</li>
+            <li class="chip">PostgreSQL</li>
+            <li class="chip">Gemini API</li>
+            <li class="chip">Ollama</li>
+            <li class="chip">MapLibre</li>
+            <li class="chip">Render</li>
+          </ul>
+          <div class="stack-card__actions">
+            <span class="btn btn--primary">Explore full project details <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <a class="btn btn--ghost" href="https://ai-powered-travel-companion.onrender.com/" target="_blank" rel="noopener noreferrer">Open live app <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        <div class="stack-card__media">
+          <img src="../assets/img/projects/travel-companion-1-home.webp" width="1901" height="877" alt="Home screen of the AI-Powered Travel Companion: Explore Your City with Intelligence and Ease" decoding="async" srcset="../assets/img/projects/travel-companion-1-home-640.webp 640w, ../assets/img/projects/travel-companion-1-home-1200.webp 1200w, ../assets/img/projects/travel-companion-1-home.webp 1901w" sizes="(min-width: 960px) 46vw, 90vw">
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 02 (Even: Mockup Left, Info Right) -->
+    <article class="stack-card" style="--card-index:1" data-stack-card data-detail-target="detail-lens-guide" data-hash-target="lens-guide" data-detail-title="Lens Guide" tabindex="0" role="button" aria-label="Explore full project details for Lens Guide">
+      <div class="stack-card__grid">
+        <div class="stack-card__info">
+          <p class="stack-card__eyebrow"><span class="stack-card__dot stack-card__dot--dev" aria-hidden="true"></span>COMPUTER VISION · IN DEVELOPMENT</p>
+          <h2 class="stack-card__title">Lens Guide</h2>
+          <p class="stack-card__subtitle">Groq Vision (Qwen) · Ollama · FastAPI</p>
+          <p class="stack-card__summary">Image-based travel guide pairing vision recognition and local LLMs to identify landmarks from photos, explain visual clues, and map nearby attractions and amenities.</p>
+          <ul class="stack-card__chips chips" aria-label="Technologies">
+            <li class="chip">Python</li>
+            <li class="chip">FastAPI</li>
+            <li class="chip">Groq Vision (Qwen)</li>
+            <li class="chip">Ollama</li>
+            <li class="chip">Gemini API</li>
+          </ul>
+          <div class="stack-card__actions">
+            <span class="btn btn--primary">Explore full project details <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="chip chip--status">In development</span>
+          </div>
+        </div>
+        <div class="stack-card__media">
+          <img src="../assets/img/projects/lens-guide-1-upload.webp" width="1917" height="880" alt="Lens Guide home screen: See More. Understand More., with Upload Image and Take a Photo options" decoding="async" srcset="../assets/img/projects/lens-guide-1-upload-640.webp 640w, ../assets/img/projects/lens-guide-1-upload-1200.webp 1200w, ../assets/img/projects/lens-guide-1-upload.webp 1917w" sizes="(min-width: 960px) 46vw, 90vw">
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="proj-drawer" id="project-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title-label" hidden>
+  <div class="proj-drawer__sheet">
+    <div class="proj-drawer__bar">
+      <span class="proj-drawer__label" id="drawer-title-label" data-drawer-label>Project details</span>
+      <button class="proj-drawer__close" type="button" data-drawer-close aria-label="Close project details">&#10005; Close details</button>
+    </div>
+    <div class="proj-drawer__scroll" data-drawer-scroll>
+      <div class="container" data-drawer-body></div>
+    </div>
+  </div>
+</div>
+
+<div data-detail-stash hidden>
+  <!-- ==================== DETAIL 01: AI-POWERED TRAVEL COMPANION ==================== -->
+  <article class="proj-detail-panel project-block" id="detail-travel-companion" data-detail-panel aria-labelledby="tc-title" hidden>
+    <div class="project-block__head">
+      <div class="project-block__title-wrap">
+        <p class="eyebrow">01 / Full-Stack Backend &amp; GenAI</p>
+        <h2 class="project-block__title" id="tc-title">AI-Powered Travel Companion</h2>
+      </div>
+      <div class="page-hero__actions">
+        <span class="chip">Live App</span>
+        <a class="btn btn--primary" href="https://ai-powered-travel-companion.onrender.com/" target="_blank" rel="noopener noreferrer">Open live app <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--ghost" href="../assets/docs/Spain_Quick_Itinerary.pdf" target="_blank" rel="noopener noreferrer">See a sample itinerary (PDF) <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <p class="lede" style="margin-bottom:1.5rem">A travel-planning web application backed by Python FastAPI and PostgreSQL (Aiven), integrating Gemini and local LLMs (Ollama), deployed on Render with UptimeRobot service monitoring.</p>
+    <figure class="frame frame--lead">
+      <button class="gal-btn" type="button" data-lightbox data-src="../assets/img/projects/travel-companion-1-home.webp" data-w="1901" data-h="877" data-alt="Home screen of the AI-Powered Travel Companion: Explore Your City with Intelligence and Ease" data-caption="AI-Powered Travel Companion: home screen" aria-label="View larger: Home screen of the AI-Powered Travel Companion: Explore Your City with Intelligence and Ease">
+        <img src="../assets/img/projects/travel-companion-1-home.webp" width="1901" height="877" alt="Home screen of the AI-Powered Travel Companion: Explore Your City with Intelligence and Ease" decoding="async" srcset="../assets/img/projects/travel-companion-1-home-640.webp 640w, ../assets/img/projects/travel-companion-1-home-1200.webp 1200w, ../assets/img/projects/travel-companion-1-home.webp 1901w" sizes="(min-width: 1408px) 1340px, 92vw" style="--native:1901px">
+        <span class="gal-btn__hint" aria-hidden="true">View larger</span>
+      </button>
+    </figure>
+
+    <section class="section-sm" aria-labelledby="hl-tc">
+      <div class="sec-head"><div><p class="eyebrow">Highlights</p><h3 id="hl-tc">What I built</h3></div></div>
+      <ol class="highlights">
+        <li>Built a travel-planning web app with a Python FastAPI backend and PostgreSQL database (Aiven), deployed on Render with UptimeRobot service monitoring.</li>
+        <li>Integrated Gemini and local LLMs (Ollama) via REST APIs and external data services to dynamically generate structured, preference-driven itineraries.</li>
+        <li>Implemented user registration/login with guest-mode limits and map-based location display using MapLibre.</li>
+        <li>Added an admin view for API monitoring and optimized API usage to reduce redundant external requests and conserve limited quotas.</li>
+      </ol>
+    </section>
+
+    <section class="section-sm" aria-labelledby="feat-tc">
+      <div class="sec-head"><div><p class="eyebrow">Feature highlights</p><h3 id="feat-tc">Inside the app</h3></div><p class="tagline">Explore Your City with Intelligence and Ease</p></div>
+      <ul class="features">
+        <li class="feature" data-reveal><i>01</i>Guest mode and account login (with reCAPTCHA). Guests can search places, cafés and medical care and use the Area Guide; the Itinerary Planner, saved history and posting reviews need an account.</li>
+        <li class="feature" data-reveal><i>02</i>Interactive map of nearby places with radius selection, category filters (Attraction / Restaurant / Hotel) and &ldquo;Use my location&rdquo;.</li>
+        <li class="feature" data-reveal><i>03</i>Multi-day itinerary planner with a &ldquo;trip at a glance&rdquo; overview (route, nights, hotels, total budget estimate) and a colour-coded day-by-day map.</li>
+        <li class="feature" data-reveal><i>04</i>Downloadable PDF itineraries (full and quick version) with flight options shown as live fare quotes and Google Maps links.</li>
+        <li class="feature" data-reveal><i>05</i>History / PDF page, Reviews, and a selectable visual theme (&ldquo;Warm Aesthetic&rdquo;).</li>
+      </ul>
+    </section>
+
+    <section class="section-sm" aria-labelledby="gal-tc">
+      <div class="sec-head"><div><p class="eyebrow">Gallery</p><h3 id="gal-tc">More from the project</h3></div><p class="eyebrow">Swipe or scroll sideways</p></div>
+      <div class="gallery-row" tabindex="0" role="region" aria-label="Travel Companion images, scroll sideways">
+        <figure class="gallery-item">
+          <button class="gal-btn" type="button" data-lightbox data-src="../assets/img/projects/travel-companion-2-itinerary.webp" data-w="796" data-h="621" data-alt="8-Day Detailed Itinerary for Spain with a trip-at-a-glance overview and a day map" data-caption="Itinerary overview for an 8-day Spain trip" aria-label="View larger: 8-Day Detailed Itinerary for Spain with a trip-at-a-glance overview and a day map">
+            <img src="../assets/img/projects/travel-companion-2-itinerary.webp" width="796" height="621" alt="8-Day Detailed Itinerary for Spain with a trip-at-a-glance overview and a day map" decoding="async" loading="lazy">
+            <span class="gal-btn__hint" aria-hidden="true">View larger</span>
+          </button>
+          <figcaption>Itinerary overview for an 8-day Spain trip</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <button class="gal-btn" type="button" data-lightbox data-src="../assets/img/projects/travel-companion-3-map.webp" data-w="1901" data-h="877" data-alt="Nearby Places map of Madrid with category filters and a radius selector" data-caption="Nearby places map with filters and radius" aria-label="View larger: Nearby Places map of Madrid with category filters and a radius selector">
+            <img src="../assets/img/projects/travel-companion-3-map.webp" width="1901" height="877" alt="Nearby Places map of Madrid with category filters and a radius selector" decoding="async" srcset="../assets/img/projects/travel-companion-3-map-640.webp 640w, ../assets/img/projects/travel-companion-3-map-1200.webp 1200w, ../assets/img/projects/travel-companion-3-map.webp 1901w" sizes="(max-width: 700px) 70vw, 500px" loading="lazy">
+            <span class="gal-btn__hint" aria-hidden="true">View larger</span>
+          </button>
+          <figcaption>Nearby places map with filters and radius</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <button class="gal-btn" type="button" data-lightbox data-src="../assets/img/projects/travel-companion-4-login.webp" data-w="692" data-h="877" data-alt="Welcome screen with Log in, Continue as guest and Create account options" data-caption="Welcome screen: log in, guest mode or create an account" aria-label="View larger: Welcome screen with Log in, Continue as guest and Create account options">
+            <img src="../assets/img/projects/travel-companion-4-login.webp" width="692" height="877" alt="Welcome screen with Log in, Continue as guest and Create account options" decoding="async" loading="lazy">
+            <span class="gal-btn__hint" aria-hidden="true">View larger</span>
+          </button>
+          <figcaption>Welcome screen: log in, guest mode or create an account</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section-sm" style="padding-bottom:0" aria-labelledby="sample-tc">
+      <div class="sample" data-reveal>
+        <button class="gal-btn" type="button" data-lightbox data-src="../assets/img/projects/travel-companion-5-sample-pdf.webp" data-w="1105" data-h="1430" data-alt="First page of the sample Spain quick-itinerary PDF" data-caption="Sample output: first page of the Spain quick itinerary PDF" aria-label="View larger: First page of the sample Spain quick-itinerary PDF">
+          <img src="../assets/img/projects/travel-companion-5-sample-pdf-480.webp" width="480" height="621" alt="First page of the sample Spain quick-itinerary PDF" decoding="async" style="--native:480px" loading="lazy">
+        </button>
+        <div>
+          <p class="eyebrow">Sample output</p>
+          <h3 id="sample-tc">A real itinerary, as a PDF</h3>
+          <p>The app can generate downloadable PDF itineraries. This is a 6-page sample for Spain.</p>
+          <a class="btn btn--primary" href="../assets/docs/Spain_Quick_Itinerary.pdf" target="_blank" rel="noopener noreferrer">See a sample itinerary (PDF) <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <!-- ==================== DETAIL 02: LENS GUIDE ==================== -->
+  <article class="proj-detail-panel project-block" id="detail-lens-guide" data-detail-panel aria-labelledby="lg-title" hidden>
+    <div class="project-block__head">
+      <div class="project-block__title-wrap">
+        <p class="eyebrow">02 / Multimodal AI &amp; Computer Vision</p>
+        <h2 class="project-block__title" id="lg-title">Lens Guide</h2>
+      </div>
+      <div class="page-hero__actions">
+        <span class="chip chip--status">In development</span>
+      </div>
+    </div>
+    <p class="lede" style="margin-bottom:1.5rem">An image-based travel discovery web app pairing Groq Vision (Qwen) and Ollama via FastAPI to identify places from photos and surface historical context and nearby points of interest.</p>
+    <figure class="frame frame--lead">
+      <button class="gal-btn" type="button" data-lightbox data-src="../assets/img/projects/lens-guide-1-upload.webp" data-w="1917" data-h="880" data-alt="Lens Guide home screen: See More. Understand More., with Upload Image and Take a Photo options" data-caption="Lens Guide: start screen" aria-label="View larger: Lens Guide home screen: See More. Understand More., with Upload Image and Take a Photo options">
+        <img src="../assets/img/projects/lens-guide-1-upload.webp" width="1917" height="880" alt="Lens Guide home screen: See More. Understand More., with Upload Image and Take a Photo options" decoding="async" srcset="../assets/img/projects/lens-guide-1-upload-640.webp 640w, ../assets/img/projects/lens-guide-1-upload-1200.webp 1200w, ../assets/img/projects/lens-guide-1-upload.webp 1917w" sizes="(min-width: 1408px) 1340px, 92vw" style="--native:1917px">
+        <span class="gal-btn__hint" aria-hidden="true">View larger</span>
+      </button>
+    </figure>
+
+    <section class="section-sm" aria-labelledby="hl-lg">
+      <div class="sec-head"><div><p class="eyebrow">Highlights</p><h3 id="hl-lg">What I built</h3></div></div>
+      <ol class="highlights">
+        <li>Developing Lens Guide, a web app where users upload a photo of a place or landmark and receive historical context, nearby points of interest, and map-based location details.</li>
+        <li>Designed a hybrid AI pipeline: a vision model analyzes the image (visual clues and OCR) and returns structured data, while Ollama generates clear explanations and follow-up content.</li>
+        <li>Integrated Gemini and local LLMs (Ollama) via REST APIs and external data services across backend projects.</li>
+        <li>Completed the Google Generative AI Certificate (2026): Gemini prompt engineering, responsible AI, and workflow integration.</li>
+      </ol>
+    </section>
+
+    <section class="section-sm" aria-labelledby="feat-lg">
+      <div class="sec-head"><div><p class="eyebrow">Feature highlights</p><h3 id="feat-lg">Inside Lens Guide</h3></div><p class="tagline">See More. Understand More.</p></div>
+      <ul class="features">
+        <li class="feature" data-reveal><i>01</i>Two ways to start: Upload Image or Take a Photo.</li>
+        <li class="feature" data-reveal><i>02</i>Identifies the place and shows a confidence label (&ldquo;Strong identification&rdquo;) with a category tag (e.g., Landmark).</li>
+        <li class="feature" data-reveal><i>03</i>Explains the result: a short description, a &ldquo;Why this identification?&rdquo; list of visual clues, &ldquo;More About This Place&rdquo;, and a &ldquo;Not right? Correct it&rdquo; option.</li>
+        <li class="feature" data-reveal><i>04</i>Shows the verified address/location and an interactive map of nearby places (radius selector; filters for Attractions, Cafes, Restaurants, Hotels, Shopping, Museums, Parks, Transport, Events).</li>
+        <li class="feature" data-reveal><i>05</i>Discover / History / About navigation.</li>
+      </ul>
+    </section>
+
+    <section class="section-sm" style="padding-bottom:0" aria-labelledby="gal-lg">
+      <div class="sec-head"><div><p class="eyebrow">Gallery</p><h3 id="gal-lg">More from the project</h3></div><p class="eyebrow">Swipe or scroll sideways</p></div>
+      <div class="gallery-row" tabindex="0" role="region" aria-label="Lens Guide images, scroll sideways">
+        <figure class="gallery-item">
+          <button class="gal-btn" type="button" data-lightbox data-src="../assets/img/projects/lens-guide-2-result.webp" data-w="820" data-h="872" data-alt="Lens Guide result for Nyhavn: identification, visual clues, address and a map of nearby places" data-caption="A result for Nyhavn: identification, reasons, address and nearby places" aria-label="View larger: Lens Guide result for Nyhavn: identification, visual clues, address and a map of nearby places">
+            <img src="../assets/img/projects/lens-guide-2-result.webp" width="820" height="872" alt="Lens Guide result for Nyhavn: identification, visual clues, address and a map of nearby places" decoding="async" loading="lazy">
+            <span class="gal-btn__hint" aria-hidden="true">View larger</span>
+          </button>
+          <figcaption>A result for Nyhavn: identification, reasons, address and nearby places</figcaption>
+        </figure>
+      </div>
+    </section>
+  </article>
+</div>
+
+<a class="next-door" href="../work/ui-ux-designer.html"><div class="container next-door__inner"><div><span class="eyebrow">Next door</span><strong>UI/UX Designer</strong></div><span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+</main>
+
+<footer class="footer" id="contact-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <p class="footer__lead">Deepansh Maurya</p>
+        <p style="margin-top:1rem;color:var(--muted);max-width:34ch">Python Developer | AI &amp; LLM Integration | Full-Stack Development</p>
+      </div>
+      <nav aria-labelledby="f-work"><h2 id="f-work">Work</h2><ul><li><a href="../work/python-developer.html">Python Developer</a></li><li><a href="../work/llm-backend.html">LLM Integrated Projects (Plus Backend)</a></li><li><a href="../work/ui-ux-designer.html">UI/UX Designer</a></li><li><a href="../work/embedded-systems.html">Embedded Systems Builder</a></li></ul></nav>
+      <nav aria-labelledby="f-nav"><h2 id="f-nav">Navigate</h2><ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#story">My story</a></li>
+        <li><a href="mailto:deepanshmaurya.23@gmail.com" data-open-contact>Contact</a></li>
+      </ul></nav>
+      <div><h2>Status</h2><ul class="footer__status">
+        <li><span class="dot" aria-hidden="true"></span>Open to opportunities</li>
+        <li>New Delhi, India</li>
+        <li><time data-clock>New Delhi</time></li>
+      </ul></div>
+    </div>
+    <div class="footer__social">
+      <a href="https://www.linkedin.com/in/deepansh-maurya-667607381" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/deepansh-23" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.hackerrank.com/profile/deepanshmaurya_1" target="_blank" rel="noopener noreferrer">HackerRank</a>
+      <a href="mailto:deepanshmaurya.23@gmail.com">Email</a>
+    </div>
+    <p class="footer__watermark" aria-hidden="true">Deepansh</p>
+  </div>
+  <div class="footer__bottom-wrap">
+    <div class="container footer__bottom">
+      <p>© 2026 Deepansh Maurya. Designed and built by Deepansh.</p>
+      <p><a href="../legal/index.html">Privacy &amp; credits</a></p>
+      <button class="footer__top-btn" type="button" data-top>Back to top <span aria-hidden="true">↑</span></button>
+    </div>
+  </div>
+</footer>
+
+<dialog class="modal" id="contact-modal" aria-labelledby="cf-title">
+  <div class="modal__panel">
+    <button class="modal__close" type="button" data-close-modal aria-label="Close contact form"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="modal__form-view" data-view="form">
+      <p class="eyebrow">Contact</p>
+      <h2 id="cf-title">What do you need built?</h2>
+      <p class="modal__intro">Fill this in and your email app will open with the message ready to send to me.</p>
+      <form data-contact-form novalidate autocomplete="on">
+        <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-err"><p class="field__error" id="cf-name-err" role="alert"></p></div>
+        <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="cf-email-err"><p class="field__error" id="cf-email-err" role="alert"></p></div>
+        <div class="field"><label for="cf-phone">Phone <span class="opt">(optional)</span></label><input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="cf-phone-err"><p class="field__error" id="cf-phone-err" role="alert"></p></div>
+        <div class="field"><label for="cf-message">What do you need?</label><textarea id="cf-message" name="message" rows="5" required aria-describedby="cf-message-err"></textarea><p class="field__error" id="cf-message-err" role="alert"></p></div>
+        <div class="hp" aria-hidden="true"><label for="cf-company">Leave this empty</label><input id="cf-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+        <button class="btn btn--primary" type="submit">Send message <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="form-note">This opens your email app. Nothing is sent to a server.</p>
+      </form>
+    </div>
+    <div class="modal__done" data-view="done" hidden>
+      <p class="eyebrow">Message ready</p>
+      <h2 id="cf-done-title" tabindex="-1">Almost there &mdash; your email app has opened&hellip;</h2>
+      <p>Press send in your email app to deliver the message. If nothing opened, use the link below or write to deepanshmaurya.23@gmail.com directly.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" data-fallback href="mailto:deepanshmaurya.23@gmail.com">Write to my email <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button class="btn btn--ghost" type="button" data-restart>Edit message</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+  <div class="lightbox__bar"><span data-lb-count></span><button class="icon-btn" type="button" data-lb-close aria-label="Close image viewer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="lightbox__stage">
+    <button class="icon-btn lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <img data-lb-img alt="" width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+    <button class="icon-btn lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+  <p class="lightbox__caption" data-lb-caption></p>
+</dialog>
+
+<script type="module" src="../assets/js/main.js"></script>
+</body>
+</html>
