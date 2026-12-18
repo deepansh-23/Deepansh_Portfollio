@@ -7,6 +7,9 @@ const ROLES = [
   'Backend/API Builder',
   'UI/UX Designer',
   'Web Developer',
+  'Full-Stack Web Developer',
+  'Node.js & CMS Developer',
+  'Web & UI/UX Designer',
 ];
 
 const HOLD_MS = 2450;

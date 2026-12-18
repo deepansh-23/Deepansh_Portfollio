@@ -157,6 +157,17 @@
   font-weight: 500;
 }
 
+.chip__icon {
+  width: 1.05em;
+  height: 1.05em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .dot {
   display: inline-block;
   width: 0.5rem;

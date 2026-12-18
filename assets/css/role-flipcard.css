@@ -159,7 +159,7 @@ html[data-theme="dark"] .flipcard__shadow {
 .flipcard__role {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.65rem, 3.2vw, 3.1rem);
+  font-size: clamp(1.25rem, 2.5vw, 2.45rem);
   line-height: 1.05;
   letter-spacing: -0.035em;
   color: #0f0e0e;
